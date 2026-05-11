@@ -1,0 +1,83 @@
+@model ZealEducationManager.Models.Exam
+
+@{
+    ViewData["Title"] = "Delete Exam";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3">Delete Exam</h1>
+    <a asp-action="Index" class="btn btn-secondary"><i class="fas fa-arrow-left me-1"></i> Back to List</a>
+</div>
+
+<div class="stat-card">
+    <div class="alert alert-danger">
+        <i class="fas fa-exclamation-triangle me-2"></i> Are you sure you want to delete this exam?
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <table class="table table-borderless">
+                <tr>
+                    <th style="width:150px">Exam Title</th>
+                    <td>@Model.Title</td>
+                </tr>
+                <tr>
+                    <th>Course</th>
+                    <td>@(Model.Course?.CourseName ?? "-")</td>
+                </tr>
+                <tr>
+                    <th>Exam Date</th>
+                    <td>@Model.ExamDate.ToString("dd-MMM-yyyy")</td>
+                </tr>
+                <tr>
+                    <th>Start Time</th>
+                    <td>@Model.StartTime.ToString(@"hh\:mm")</td>
+                </tr>
+                <tr>
+                    <th>End Time</th>
+                    <td>@Model.EndTime.ToString(@"hh\:mm")</td>
+                </tr>
+                <tr>
+                    <th>Total Marks</th>
+                    <td>@Model.TotalMarks</td>
+                </tr>
+                <tr>
+                    <th>Passing Marks</th>
+                    <td>@Model.PassingMarks</td>
+                </tr>
+                <tr>
+                    <th>Description</th>
+                    <td>@(Model.Description ?? "-")</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger"><i class="fas fa-trash me-1"></i> Delete</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
+<style>
+    .stat-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    form {
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--card-border);
+        display: flex;
+        gap: 1rem;
+    }
+
+    .alert {
+        border-radius: 12px;
+    }
+</style>

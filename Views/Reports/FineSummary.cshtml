@@ -1,0 +1,65 @@
+﻿@model IEnumerable<ZealEducationManager.Models.Fine>
+
+@{
+    ViewData["Title"] = "Fine Summary";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3">Fine Summary Report</h1>
+    <a asp-action="Index" class="btn btn-secondary"><i class="fas fa-arrow-left me-1"></i> Back to Reports</a>
+</div>
+
+<div class="stat-card">
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Candidate Name</th>
+                    <th>Course</th>
+                    <th class="text-end">Fine Amount</th>
+                    <th class="text-end">Waiver (%)</th>
+                    <th class="text-end">Waiver Amount</th>
+                    <th class="text-end">Net Fine</th>
+                    <th>Fine Date</th>
+                    <th>Fine Reason</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@(item.Candidate?.Name ?? "-")</td>
+                        <td>@(item.Candidate?.Course?.CourseName ?? "-")</td>
+                        <td class="text-end">PKR @item.FineAmount.ToString("N0")</td>
+                        <td class="text-end">@item.WaiverPercent%</td>
+                        <td class="text-end text-danger">PKR @item.WaiverAmount.ToString("N0")</td>
+                        <td class="text-end fw-bold">PKR @item.NetFineAmount.ToString("N0")</td>
+                        <td>@item.FineDate.ToString("dd-MMM-yyyy")</td>
+                        <td>@item.FineReason</td>
+                        <td>
+                            @if (item.IsPaid)
+                            {
+                                <span class="badge bg-success">Paid</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Unpaid</span>
+                            }
+                         </td>
+                     </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .stat-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+</style>

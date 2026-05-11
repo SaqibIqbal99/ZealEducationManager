@@ -1,0 +1,411 @@
+@page
+@model RegisterModel
+
+@{
+    ViewData["Title"] = "Register";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Register - Zeal Institute 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Inter', sans-serif;
+                min-height: 100vh;
+                background: radial-gradient(circle at 20% 30%, #0a0a2a 0%, #000000 100%);
+                overflow-x: hidden; /* ← Horizontal scroll remove */
+                overflow-y: auto; /* ← Vertical scroll normal */
+            }
+
+            /* Animated Orbs - Fixed position */
+            .orb {
+                position: fixed;
+                border-radius: 50%;
+                filter: blur(80px);
+                opacity: 0.4;
+                animation: float 12s infinite ease-in-out;
+                pointer-events: none;
+            }
+
+            .orb-1 {
+                width: 400px;
+                height: 400px;
+                background: #00f3ff;
+                top: 10%;
+                left: -100px;
+                animation-delay: 0s;
+            }
+
+            .orb-2 {
+                width: 500px;
+                height: 500px;
+                background: #bc13fe;
+                bottom: -150px;
+                right: -100px;
+                animation-delay: 3s;
+            }
+
+            .orb-3 {
+                width: 300px;
+                height: 300px;
+                background: #ff2d75;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                animation-delay: 6s;
+            }
+
+            @@keyframes float {
+                0%, 100% {
+                    transform: translateY(0px) translateX(0px);
+                }
+
+                33% {
+                    transform: translateY(-50px) translateX(30px);
+                }
+
+                66% {
+                    transform: translateY(30px) translateX(-30px);
+                }
+            }
+
+            /* Main Container - Responsive */
+            .register-container {
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: relative;
+                z-index: 10;
+                padding: 20px;
+            }
+
+            /* Glass Card - Fully Responsive */
+            .glass-card-2026 {
+                background: rgba(10, 10, 20, 0.8);
+                backdrop-filter: blur(12px);
+                border-radius: 32px;
+                padding: 40px 32px;
+                width: 100%;
+                max-width: 500px;
+                border: 1px solid rgba(0, 243, 255, 0.2);
+                transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            }
+
+                .glass-card-2026:hover {
+                    border-color: rgba(0, 243, 255, 0.5);
+                    box-shadow: 0 30px 50px rgba(0, 243, 255, 0.15);
+                }
+
+            /* Logo */
+            .logo-wrapper {
+                text-align: center;
+                margin-bottom: 28px;
+            }
+
+            .logo-icon {
+                width: 70px;
+                height: 70px;
+                background: linear-gradient(135deg, #00f3ff20, #bc13fe20);
+                border-radius: 24px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 16px;
+                border: 1px solid rgba(0, 243, 255, 0.3);
+            }
+
+                .logo-icon i {
+                    font-size: 2.5rem;
+                    background: linear-gradient(135deg, #00f3ff, #bc13fe);
+                    -webkit-background-clip: text;
+                    background-clip: text;
+                    color: transparent;
+                }
+
+            h2 {
+                color: white;
+                font-weight: 700;
+                font-size: 28px;
+                text-align: center;
+                margin-bottom: 8px;
+            }
+
+            .subtitle {
+                color: rgba(255,255,255,0.6);
+                text-align: center;
+                font-size: 14px;
+            }
+
+            /* Form Fields */
+            .input-group-2026 {
+                position: relative;
+                margin-bottom: 20px;
+            }
+
+                .input-group-2026 i {
+                    position: absolute;
+                    left: 16px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    color: #00f3ff;
+                    font-size: 16px;
+                    z-index: 10;
+                }
+
+                .input-group-2026 input,
+                .input-group-2026 select {
+                    width: 100%;
+                    padding: 14px 20px 14px 45px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border: 1px solid rgba(0, 243, 255, 0.2);
+                    border-radius: 60px;
+                    font-size: 15px;
+                    color: white;
+                    transition: all 0.3s ease;
+                }
+
+                .input-group-2026 select {
+                    background: rgba(10, 10, 20, 0.9);
+                    cursor: pointer;
+                }
+
+                    .input-group-2026 select option {
+                        background: #0a0a2a;
+                        color: white;
+                    }
+
+                    .input-group-2026 input:focus,
+                    .input-group-2026 select:focus {
+                        outline: none;
+                        border-color: #00f3ff;
+                        box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+                        background: rgba(255, 255, 255, 0.1);
+                    }
+
+                .input-group-2026 input::placeholder {
+                    color: rgba(255, 255, 255, 0.4);
+                }
+
+            /* Button */
+            .btn-register-2026 {
+                width: 100%;
+                padding: 14px;
+                background: linear-gradient(135deg, #00f3ff, #bc13fe);
+                border: none;
+                border-radius: 60px;
+                color: white;
+                font-weight: 600;
+                font-size: 16px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                margin-top: 8px;
+            }
+
+                .btn-register-2026:hover {
+                    transform: scale(1.02);
+                    box-shadow: 0 10px 25px rgba(0, 243, 255, 0.3);
+                }
+
+            /* Login Link */
+            .login-link-2026 {
+                margin-top: 20px;
+                text-align: center;
+                padding-top: 16px;
+                border-top: 1px solid rgba(255,255,255,0.1);
+                color: rgba(255,255,255,0.6);
+                font-size: 14px;
+            }
+
+                .login-link-2026 a {
+                    color: #00f3ff;
+                    text-decoration: none;
+                    font-weight: 600;
+                }
+
+                    .login-link-2026 a:hover {
+                        text-decoration: underline;
+                    }
+
+            /* Alert */
+            .alert-2026 {
+                background: rgba(255, 45, 117, 0.15);
+                border: 1px solid rgba(255, 45, 117, 0.3);
+                border-radius: 60px;
+                color: #ff2d75;
+                padding: 12px 20px;
+                margin-bottom: 20px;
+                text-align: center;
+                font-size: 13px;
+            }
+
+            .text-danger {
+                color: #ff2d75 !important;
+                font-size: 12px;
+                display: block;
+                margin-top: -8px;
+                margin-bottom: 12px;
+            }
+
+            /* ========== RESPONSIVE MEDIA QUERIES ========== */
+
+            @@media (max-width: 768px) {
+                .glass-card-2026 {
+                    padding: 32px 24px;
+                    max-width: 440px;
+                }
+
+                h2 {
+                    font-size: 24px;
+                }
+
+                .logo-icon {
+                    width: 60px;
+                    height: 60px;
+                }
+
+                    .logo-icon i {
+                        font-size: 2rem;
+                    }
+
+                .input-group-2026 input, .input-group-2026 select {
+                    padding: 12px 18px 12px 42px;
+                    font-size: 14px;
+                }
+
+                .btn-register-2026 {
+                    padding: 12px;
+                    font-size: 15px;
+                }
+            }
+
+            @@media (max-width: 576px) {
+                .register-container {
+                    padding: 16px;
+                    align-items: flex-start;
+                    padding-top: 40px;
+                }
+
+                .glass-card-2026 {
+                    padding: 24px 20px;
+                    border-radius: 28px;
+                }
+
+                h2 {
+                    font-size: 22px;
+                }
+
+                .subtitle {
+                    font-size: 12px;
+                }
+
+                .logo-icon {
+                    width: 50px;
+                    height: 50px;
+                }
+
+                    .logo-icon i {
+                        font-size: 1.6rem;
+                    }
+
+                .input-group-2026 input, .input-group-2026 select {
+                    padding: 10px 16px 10px 38px;
+                    font-size: 13px;
+                }
+
+                .btn-register-2026 {
+                    padding: 10px;
+                    font-size: 14px;
+                }
+            }
+
+            @@media (max-width: 375px) {
+                .glass-card-2026 {
+                    padding: 20px 16px;
+                }
+
+                h2 {
+                    font-size: 20px;
+                }
+
+                .logo-icon {
+                    width: 45px;
+                    height: 45px;
+                }
+
+                    .logo-icon i {
+                        font-size: 1.4rem;
+                    }
+            }
+    </style>
+</head>
+<body>
+    <!-- Animated Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="register-container">
+        <div class="glass-card-2026">
+            <div class="logo-wrapper">
+                <div class="logo-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h2>Create Account</h2>
+                <p class="subtitle">Join Zeal Institute today</p>
+            </div>
+
+            <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert-2026"></div>
+
+                <div class="input-group-2026">
+                    <i class="fas fa-envelope"></i>
+                    <input asp-for="Input.Email" placeholder="Email Address" />
+                </div>
+                <span asp-validation-for="Input.Email"></span>
+
+                <div class="input-group-2026">
+                    <i class="fas fa-lock"></i>
+                    <input asp-for="Input.Password" type="password" placeholder="Password" />
+                </div>
+                <span asp-validation-for="Input.Password"></span>
+
+                <div class="input-group-2026">
+                    <i class="fas fa-check-circle"></i>
+                    <input asp-for="Input.ConfirmPassword" type="password" placeholder="Confirm Password" />
+                </div>
+                <span asp-validation-for="Input.ConfirmPassword"></span>
+
+                <div class="input-group-2026">
+                    <i class="fas fa-user-tag"></i>
+                    <select asp-for="Input.Role">
+                        <option value="Student">Student</option>
+                        <option value="Staff">Staff</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-register-2026">
+                    <i class="fas fa-user-plus me-2"></i> Register
+                </button>
+
+                <div class="login-link-2026">
+                    Already have an account? <a asp-page="./Login">Sign in</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

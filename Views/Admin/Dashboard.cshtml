@@ -1,0 +1,294 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <div><span class="badge" style="background: linear-gradient(135deg, #3b82f6, #8b5cf6); padding: 6px 14px;">Welcome back, Admin</span></div>
+    <div class="d-flex align-items-center gap-3">
+        <div class="text-muted small"><i class="far fa-calendar-alt me-1"></i> @DateTime.Now.ToString("dddd, MMMM dd, yyyy")</div>
+        <div class="profile-dropdown">
+            <div class="profile-btn"><i class="fas fa-user-circle"></i> Admin <i class="fas fa-chevron-down"></i></div>
+            <div class="dropdown-menu-custom">
+                <a href="#"><i class="fas fa-user"></i> My Profile</a>
+                <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                <div class="dropdown-divider"></div>
+                <form asp-area="Identity" asp-page="/Account/Logout" method="post">
+                    <button type="submit"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Total Courses</p>
+                    <h2 class="fw-bold mb-0">@ViewBag.CourseCount</h2>
+                </div>
+                <i class="fas fa-book fa-3x text-primary opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Total Batches</p>
+                    <h2 class="fw-bold mb-0">@ViewBag.BatchCount</h2>
+                </div>
+                <i class="fas fa-layer-group fa-3x text-success opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Total Candidates</p>
+                    <h2 class="fw-bold mb-0">@ViewBag.CandidateCount</h2>
+                </div>
+                <i class="fas fa-users fa-3x text-warning opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Total Revenue</p>
+                    <h2 class="fw-bold mb-0">PKR @ViewBag.TotalRevenue.ToString("N0")</h2>
+                </div>
+                <i class="fas fa-chart-line fa-3x text-info opacity-50"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Faculties</p>
+                    <h2 class="fw-bold mb-0">@ViewBag.FacultyCount</h2>
+                </div>
+                <i class="fas fa-chalkboard-user fa-3x text-secondary opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Payments</p>
+                    <h2 class="fw-bold mb-0">@ViewBag.PaymentCount</h2>
+                </div>
+                <i class="fas fa-credit-card fa-3x text-danger opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Enquiries</p>
+                    <h2 class="fw-bold mb-0">@ViewBag.EnquiryCount</h2>
+                </div>
+                <i class="fas fa-envelope fa-3x text-warning opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Exams</p>
+                    <h2 class="fw-bold mb-0">@ViewBag.ExamCount</h2>
+                </div>
+                <i class="fas fa-file-alt fa-3x text-info opacity-50"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="stat-card">
+            <h5 class="mb-3"><i class="fas fa-chart-line me-2 text-primary"></i> Revenue Overview</h5>
+            <canvas id="revenueChart" height="250"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="stat-card">
+            <h5 class="mb-3"><i class="fas fa-credit-card me-2 text-success"></i> Recent Payments</h5>
+            @if (ViewBag.RecentPayments != null && ((System.Collections.IEnumerable)ViewBag.RecentPayments).Cast<object>().Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <tbody>
+                            @foreach (var p in ViewBag.RecentPayments)
+                            {
+                                <tr>
+                                    <td><i class="fas fa-user-circle text-success me-2"></i> @(p.Candidate?.Name ?? "-")</td>
+                                    <td class="fw-bold text-success">+PKR @p.NetPaidAmount.ToString("N0")</td>
+                                    <td><small class="text-muted">@p.PaymentDate.ToString("dd MMM")</small></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted text-center py-3">No payments yet.</p>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-12">
+        <div class="stat-card">
+            <h5 class="mb-3"><i class="fas fa-envelope me-2 text-primary"></i> Recent Enquiries</h5>
+            @if (ViewBag.RecentEnquiries != null && ((System.Collections.IEnumerable)ViewBag.RecentEnquiries).Cast<object>().Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <tbody>
+                            @foreach (var e in ViewBag.RecentEnquiries)
+                            {
+                                <tr>
+                                    <td><i class="fas fa-user-circle text-primary me-2"></i> @e.Name</td>
+                                    <td><small class="text-muted">@e.EnquiryDate.ToString("dd MMM yyyy")</small></td>
+                                    <td><a href="/Enquiries/Details/@e.Id" class="btn btn-sm btn-outline-primary">View</a></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted text-center py-3">No enquiries yet.</p>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="stat-card mt-2">
+    <h5 class="mb-3"><i class="fas fa-bolt me-2 text-warning"></i> Quick Actions</h5>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="/Courses/Create" class="btn btn-primary"><i class="fas fa-plus me-1"></i> Add Course</a>
+        <a href="/Batches/Create" class="btn btn-success"><i class="fas fa-plus me-1"></i> Add Batch</a>
+        <a href="/Candidates/Create" class="btn btn-warning"><i class="fas fa-user-plus me-1"></i> Add Candidate</a>
+        <a href="/Payments/Create" class="btn btn-info"><i class="fas fa-money-bill me-1"></i> Record Payment</a>
+        <a href="/Reports" class="btn btn-secondary"><i class="fas fa-chart-bar me-1"></i> Reports</a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    var ctx = document.getElementById('revenueChart').getContext('2d');
+    new Chart(ctx, {
+    type: 'line',
+    data: {
+    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+    datasets: [{
+    label: 'Revenue (PKR)',
+    data: [25000, 35000, 42000, 38000, 55000, @ViewBag.TotalRevenue],
+    borderColor: '#3b82f6',
+    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+    tension: 0.4,
+    fill: true
+    }]
+    },
+    options: {
+    responsive: true,
+    maintainAspectRatio: true,
+    plugins: {
+    legend: { position: 'top' }
+    }
+    }
+    });
+</script>
+
+<style>
+    .profile-dropdown {
+    position: relative;
+    display: inline-block;
+    }
+
+    .profile-btn {
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    border: none;
+    border-radius: 50px;
+    padding: 8px 16px;
+    color: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    }
+
+    .dropdown-menu-custom {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    background: var(--card-bg);
+    border-radius: 12px;
+    min-width: 160px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    display: none;
+    z-index: 100;
+    }
+
+    .profile-dropdown:hover .dropdown-menu-custom {
+    display: block;
+    }
+
+    .dropdown-menu-custom a, .dropdown-menu-custom button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    color: var(--text-primary);
+    text-decoration: none;
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    }
+
+    .dropdown-menu-custom a:hover, .dropdown-menu-custom button:hover {
+    background: var(--accent);
+    color: white;
+    }
+
+    .stat-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 1.25rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+
+    .stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+    }
+
+    .table td {
+    padding: 0.75rem;
+    vertical-align: middle;
+    }
+
+    .text-muted {
+    color: var(--text-secondary) !important;
+    }
+</style>

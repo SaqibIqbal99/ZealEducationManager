@@ -1,0 +1,131 @@
+@model IEnumerable<ZealEducationManager.Models.Enquiry>
+
+@{
+    ViewData["Title"] = "Enquiries";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3">Enquiries</h1>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create" class="btn btn-primary"><i class="fas fa-plus me-1"></i> Add Enquiry</a>
+    }
+</div>
+
+<div class="row g-4">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 col-lg-3">
+            <div class="enquiry-card">
+                <div class="card-header-icon">
+                    <i class="fas fa-envelope fa-2x"></i>
+                </div>
+                <h5 class="mt-2">@item.Name</h5>
+                <p class="text-muted small">@item.Phone</p>
+
+                <div class="enquiry-message">
+                    <i class="fas fa-quote-left me-1"></i>
+                    @(item.Message?.Length > 60 ? item.Message.Substring(0, 60) + "..." : item.Message)
+                </div>
+
+                <div class="info-badges">
+                    <span class="badge bg-secondary">@item.EnquiryDate.ToString("dd-MMM-yyyy")</span>
+                    <span class="badge bg-primary">@(item.Course?.CourseName ?? "No Course")</span>
+                </div>
+
+                <div class="card-actions">
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                    }
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">
+                        <i class="fas fa-info-circle"></i> Details
+                    </a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">
+                            <i class="fas fa-trash"></i> Delete
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .enquiry-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 1.25rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .enquiry-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+
+    .card-header-icon i {
+        color: var(--accent);
+    }
+
+    .enquiry-message {
+        background: rgba(0, 0, 0, 0.03);
+        border-radius: 12px;
+        padding: 10px;
+        margin: 12px 0;
+        font-size: 0.85rem;
+        text-align: left;
+        font-style: italic;
+    }
+
+    .info-badges {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 12px 0;
+    }
+
+        .info-badges .badge {
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+    .card-actions {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        margin-top: auto;
+        flex-wrap: wrap;
+    }
+
+        .card-actions .btn {
+            font-size: 0.75rem;
+            padding: 5px 10px;
+        }
+
+    @@media (max-width: 768px) {
+        .enquiry-card {
+            padding: 1rem;
+        }
+
+        .card-actions {
+            flex-direction: column;
+        }
+
+            .card-actions .btn {
+                width: 100%;
+            }
+    }
+</style>

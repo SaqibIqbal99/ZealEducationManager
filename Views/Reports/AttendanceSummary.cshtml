@@ -1,0 +1,67 @@
+﻿@model IEnumerable<ZealEducationManager.Models.Attendance>
+
+@{
+    ViewData["Title"] = "Attendance Summary";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3">Attendance Summary Report</h1>
+    <a asp-action="Index" class="btn btn-secondary"><i class="fas fa-arrow-left me-1"></i> Back to Reports</a>
+</div>
+
+<div class="stat-card">
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Candidate Name</th>
+                    <th>Course</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Hours Worked</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@(item.Candidate?.Name ?? "-")</td>
+                        <td>@(item.Candidate?.Course?.CourseName ?? "-")</td>
+                        <td>@item.Date.ToString("dd-MMM-yyyy")</td>
+                        <td>
+                            @if (item.Status == "Present")
+                            {
+                                <span class="badge bg-success">Present</span>
+                            }
+                            else if (item.Status == "Absent")
+                            {
+                                <span class="badge bg-danger">Absent</span>
+                            }
+                            else if (item.Status == "Late")
+                            {
+                                <span class="badge bg-warning text-dark">Late</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-info">Half Day</span>
+                            }
+                        </td>
+                        <td class="text-end">@item.HoursWorked</td>
+                        <td>@item.Remarks</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .stat-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+</style>

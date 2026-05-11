@@ -1,0 +1,63 @@
+﻿@model IEnumerable<ZealEducationManager.Models.ExamResult>
+
+@{
+    ViewData["Title"] = "Exam Result Summary";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3">Exam Result Summary</h1>
+    <a asp-action="Index" class="btn btn-secondary"><i class="fas fa-arrow-left me-1"></i> Back to Reports</a>
+</div>
+
+<div class="stat-card">
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Candidate Name</th>
+                    <th>Exam Title</th>
+                    <th>Course</th>
+                    <th class="text-end">Obtained Marks</th>
+                    <th class="text-end">Total Marks</th>
+                    <th class="text-end">Percentage</th>
+                    <th>Status</th>
+                    <th>Result Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@(item.Candidate?.Name ?? "-")</td>
+                        <td>@(item.Exam?.Title ?? "-")</td>
+                        <td>@(item.Exam?.Course?.CourseName ?? "-")</td>
+                        <td class="text-end">@item.ObtainedMarks</td>
+                        <td class="text-end">@(item.Exam?.TotalMarks ?? 0)</td>
+                        <td class="text-end fw-bold">@item.Percentage.ToString("N2")%</td>
+                        <td>
+                            @if (item.Status == "Pass")
+                            {
+                                <span class="badge bg-success">Pass</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Fail</span>
+                            }
+                         </td>
+                        <td>@item.ResultDate.ToString("dd-MMM-yyyy")</td>
+                     </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .stat-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+</style>

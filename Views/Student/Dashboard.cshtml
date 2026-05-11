@@ -1,0 +1,275 @@
+﻿@model ZealEducationManager.Controllers.StudentDashboardViewModel
+
+@{
+    ViewData["Title"] = "Student Dashboard";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3">Student Dashboard</h1>
+    <div class="text-muted">@DateTime.Now.ToString("dddd, MMMM dd, yyyy")</div>
+</div>
+
+<!-- Profile Card -->
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card text-center">
+            <div class="profile-avatar mb-3">
+                <i class="fas fa-user-graduate fa-4x" style="color: var(--accent);"></i>
+            </div>
+            <h4>@(Model.Candidate?.Name ?? "Not Registered")</h4>
+            <p class="text-muted">@(Model.Candidate?.Email ?? "-")</p>
+            <p class="text-muted">@(Model.Candidate?.Phone ?? "-")</p>
+            <div class="mt-2">
+                <span class="badge bg-primary">@(Model.Candidate?.Course?.CourseName ?? "No Course")</span>
+                <span class="badge bg-secondary">@(Model.Candidate?.Batch?.BatchName ?? "No Batch")</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="col-md-8">
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="stat-card text-center">
+                    <i class="fas fa-chart-line fa-2x mb-2 text-success"></i>
+                    <h3 class="fw-bold">@Model.TotalPaid.ToString("N0")</h3>
+                    <p class="text-muted small">Total Paid (PKR)</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card text-center">
+                    <i class="fas fa-calendar-check fa-2x mb-2 text-primary"></i>
+                    <h3 class="fw-bold">@Model.AttendancePercentage%</h3>
+                    <p class="text-muted small">Attendance</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card text-center">
+                    <i class="fas fa-trophy fa-2x mb-2 text-warning"></i>
+                    <h3 class="fw-bold">@Model.TotalPassed</h3>
+                    <p class="text-muted small">Exams Passed</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card text-center">
+                    <i class="fas fa-exclamation-triangle fa-2x mb-2 text-danger"></i>
+                    <h3 class="fw-bold">@Model.TotalFailed</h3>
+                    <p class="text-muted small">Exams Failed</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Results Section -->
+<div class="row g-4 mb-4">
+    <div class="col-12">
+        <div class="stat-card">
+            <h5 class="mb-3"><i class="fas fa-chart-line me-2 text-primary"></i> My Exam Results</h5>
+            @if (Model.Results.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Exam Title</th>
+                                <th>Course</th>
+                                <th>Obtained Marks</th>
+                                <th>Total Marks</th>
+                                <th>Percentage</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Results)
+                            {
+                                <tr>
+                                    <td>@(item.Exam?.Title ?? "-")</td>
+                                    <td>@(item.Exam?.Course?.CourseName ?? "-")</td>
+                                    <td>@item.ObtainedMarks</td>
+                                    <td>@(item.Exam?.TotalMarks ?? 0)</td>
+                                    <td><span class="badge @(item.Percentage >= 50 ? "bg-success" : "bg-danger")">@item.Percentage.ToString("N2")%</span></td>
+                                    <td><span class="badge @(item.Status == "Pass" ? "bg-success" : "bg-danger")">@item.Status</span></td>
+                                    <td>@item.ResultDate.ToString("dd-MMM-yyyy")</td>
+                                 </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">No exam results available yet.</p>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Attendance Section -->
+<div class="row g-4 mb-4">
+    <div class="col-12">
+        <div class="stat-card">
+            <h5 class="mb-3"><i class="fas fa-calendar-check me-2 text-success"></i> My Attendance</h5>
+            @if (Model.Attendances.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Hours Worked</th>
+                                <th>Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Attendances)
+                            {
+                                <tr>
+                                    <td>@item.Date.ToString("dd-MMM-yyyy")</td>
+                                    <td>
+                                        @if (item.Status == "Present")
+                                        {
+                                            <span class="badge bg-success">Present</span>
+                                        }
+                                        else if (item.Status == "Absent")
+                                        {
+                                            <span class="badge bg-danger">Absent</span>
+                                        }
+                                        else if (item.Status == "Late")
+                                        {
+                                            <span class="badge bg-warning text-dark">Late</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-info">Half Day</span>
+                                        }
+                                     </td>
+                                    <td class="text-end">@item.HoursWorked</td>
+                                    <td>@item.Remarks</td>
+                                 </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">No attendance records found.</p>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Payments & Fines Section -->
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="stat-card">
+            <h5 class="mb-3"><i class="fas fa-credit-card me-2 text-info"></i> My Payments</h5>
+            @if (Model.Payments.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Method</th>
+                                <th>Type</th>
+                                <th>Net Paid</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Payments)
+                            {
+                                <tr>
+                                    <td>@item.PaymentDate.ToString("dd-MMM-yyyy")</td>
+                                    <td>PKR @item.Amount.ToString("N0")</td>
+                                    <td>@item.PaymentMethod</td>
+                                    <td>@item.PaymentType</td>
+                                    <td class="text-success fw-bold">PKR @item.NetPaidAmount.ToString("N0")</td>
+                                 </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">No payment records found.</p>
+            }
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="stat-card">
+            <h5 class="mb-3"><i class="fas fa-exclamation-triangle me-2 text-danger"></i> My Fines</h5>
+            @if (Model.Fines.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Reason</th>
+                                <th>Net Fine</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Fines)
+                            {
+                                <tr>
+                                    <td>@item.FineDate.ToString("dd-MMM-yyyy")</td>
+                                    <td>PKR @item.FineAmount.ToString("N0")</td>
+                                    <td>@(item.FineReason?.Length > 20 ? item.FineReason.Substring(0,20) + "..." : item.FineReason)</td>
+                                    <td class="text-danger">PKR @item.NetFineAmount.ToString("N0")</td>
+                                    <td>
+                                        @if (item.IsPaid)
+                                        {
+                                            <span class="badge bg-success">Paid</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">Unpaid</span>
+                                        }
+                                     </td>
+                                 </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">No fine records found.</p>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .stat-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 1.25rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+    }
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+    .profile-avatar i {
+        font-size: 4rem;
+    }
+    .table td, .table th {
+        color: var(--text-primary);
+    }
+    @@media (max-width: 768px) {
+        .stat-card {
+            padding: 1rem;
+        }
+    }
+</style>

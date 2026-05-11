@@ -1,0 +1,72 @@
+@model ZealEducationManager.Models.Certificate
+
+@{
+    ViewData["Title"] = "Edit Certificate";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3">Edit Certificate</h1>
+    <a asp-action="Index" class="btn btn-secondary"><i class="fas fa-arrow-left me-1"></i> Back to List</a>
+</div>
+
+<div class="stat-card">
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label asp-for="CandidateId" class="form-label">Candidate</label>
+                    <select asp-for="CandidateId" class="form-select" asp-items="ViewBag.CandidateId"></select>
+                    <span asp-validation-for="CandidateId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="CertificateName" class="form-label"></label>
+                    <input asp-for="CertificateName" class="form-control" />
+                    <span asp-validation-for="CertificateName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="IssueDate" class="form-label"></label>
+                    <input asp-for="IssueDate" class="form-control" type="date" />
+                    <span asp-validation-for="IssueDate" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="CertificateNumber" class="form-label"></label>
+                    <input asp-for="CertificateNumber" class="form-control" />
+                    <span asp-validation-for="CertificateNumber" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label"></label>
+                    <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i> Save</button>
+                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .stat-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+</style>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

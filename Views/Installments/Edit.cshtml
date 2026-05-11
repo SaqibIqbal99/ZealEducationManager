@@ -1,0 +1,96 @@
+@model ZealEducationManager.Models.Installment
+
+@{
+    ViewData["Title"] = "Edit Installment";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3">Edit Installment Plan</h1>
+    <a asp-action="Index" class="btn btn-secondary"><i class="fas fa-arrow-left me-1"></i> Back to List</a>
+</div>
+
+<div class="stat-card">
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label asp-for="CandidateId" class="form-label">Candidate</label>
+                    <select asp-for="CandidateId" class="form-select" asp-items="ViewBag.CandidateId"></select>
+                    <span asp-validation-for="CandidateId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="TotalAmount" class="form-label">Total Amount (PKR)</label>
+                    <input asp-for="TotalAmount" class="form-control" />
+                    <span asp-validation-for="TotalAmount" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="NumberOfInstallments" class="form-label">Number of Installments</label>
+                    <input asp-for="NumberOfInstallments" class="form-control" />
+                    <span asp-validation-for="NumberOfInstallments" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="InstallmentAmount" class="form-label">Installment Amount (PKR)</label>
+                    <input asp-for="InstallmentAmount" class="form-control" />
+                    <span asp-validation-for="InstallmentAmount" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="StartDate" class="form-label">Start Date</label>
+                    <input asp-for="StartDate" class="form-control" type="date" />
+                    <span asp-validation-for="StartDate" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="EndDate" class="form-label">End Date</label>
+                    <input asp-for="EndDate" class="form-control" type="date" />
+                    <span asp-validation-for="EndDate" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="NextDueDate" class="form-label">Next Due Date</label>
+                    <input asp-for="NextDueDate" class="form-control" type="date" />
+                    <span asp-validation-for="NextDueDate" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PaidInstallments" class="form-label">Paid Installments</label>
+                    <input asp-for="PaidInstallments" class="form-control" />
+                    <span asp-validation-for="PaidInstallments" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Remarks" class="form-label">Remarks</label>
+                    <textarea asp-for="Remarks" class="form-control" rows="2"></textarea>
+                    <span asp-validation-for="Remarks" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i> Save</button>
+                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .stat-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+</style>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

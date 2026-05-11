@@ -1,0 +1,67 @@
+﻿@model IEnumerable<ZealEducationManager.Models.FeeSummary>
+
+@{
+    ViewData["Title"] = "Fee Summary";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3">Fee Summary (Outstanding Report)</h1>
+    <a asp-action="Index" class="btn btn-secondary"><i class="fas fa-arrow-left me-1"></i> Back to Reports</a>
+</div>
+
+<div class="stat-card">
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Candidate Name</th>
+                    <th>Course</th>
+                    <th>Batch</th>
+                    <th class="text-end">Total Fees</th>
+                    <th class="text-end">Total Paid</th>
+                    <th class="text-end">Discount Given</th>
+                    <th class="text-end">Outstanding</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.CandidateName</td>
+                        <td>@item.CourseName</td>
+                        <td>@item.BatchName</td>
+                        <td class="text-end">PKR @item.TotalFees.ToString("N0")</td>
+                        <td class="text-end text-success">PKR @item.TotalPaid.ToString("N0")</td>
+                        <td class="text-end text-danger">PKR @item.TotalDiscountGiven.ToString("N0")</td>
+                        <td class="text-end fw-bold @(item.Outstanding > 0 ? "text-danger" : "text-success")">PKR @item.Outstanding.ToString("N0")</td>
+                        <td>
+                            @if (item.PaymentStatus == "Paid")
+                            {
+                                <span class="badge bg-success">Paid</span>
+                            }
+                            else if (item.PaymentStatus == "Partial")
+                            {
+                                <span class="badge bg-warning text-dark">Partial</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Unpaid</span>
+                            }
+                         </td>
+                     </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .stat-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+</style>

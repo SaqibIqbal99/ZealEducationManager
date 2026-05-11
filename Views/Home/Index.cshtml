@@ -1,0 +1,793 @@
+﻿@model IEnumerable<ZealEducationManager.Models.Course>
+
+@{
+    ViewData["Title"] = "Zeal Institute 2026 - Future Tech Hub";
+    Layout = "_Layout";
+}
+
+<style>
+    /* ========== 2026 ULTRA MODERN RESET ========== */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    /* Theme Variables - Light & Dark Mode Support */
+    :root {
+        --neon-blue: #00f3ff;
+        --neon-purple: #bc13fe;
+        --neon-pink: #ff2d75;
+    }
+
+        /* Light Mode (Default) */
+        :root[data-theme="light"],
+        body:not(.dark-mode) {
+            --hero-bg: radial-gradient(circle at 20% 30%, #e0e7ff 0%, #f8fafc 100%);
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --border-glow: rgba(0, 243, 255, 0.2);
+            --badge-bg: rgba(0, 243, 255, 0.1);
+            --badge-border: rgba(0, 243, 255, 0.3);
+        }
+
+        /* Dark Mode */
+        body.dark-mode,
+        :root[data-theme="dark"] {
+            --hero-bg: radial-gradient(circle at 20% 30%, #0a0a2a 0%, #000000 100%);
+            --card-bg: rgba(10, 10, 20, 0.8);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255,255,255,0.7);
+            --border-glow: rgba(0, 243, 255, 0.2);
+            --badge-bg: rgba(0, 243, 255, 0.1);
+            --badge-border: rgba(0, 243, 255, 0.3);
+        }
+
+    /* Apply theme variables */
+    .hero-2026 {
+        background: var(--hero-bg);
+    }
+
+    .feature-card-2026, .course-card-2026, .stat-card, .testimonial-card-2026 {
+        background: var(--card-bg);
+        color: var(--text-primary);
+    }
+
+        .feature-card-2026 p, .course-card-2026 p, .testimonial-card-2026 p {
+            color: var(--text-secondary);
+        }
+
+    /* ========== HERO SECTION 2026 ========== */
+    .hero-2026 {
+        position: relative;
+        min-height: 100vh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Animated Gradient Orbs */
+    .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.4;
+        animation: float 12s infinite ease-in-out;
+    }
+
+    .orb-1 {
+        width: 400px;
+        height: 400px;
+        background: #00f3ff;
+        top: 10%;
+        left: -100px;
+        animation-delay: 0s;
+    }
+
+    .orb-2 {
+        width: 500px;
+        height: 500px;
+        background: #bc13fe;
+        bottom: -150px;
+        right: -100px;
+        animation-delay: 3s;
+    }
+
+    .orb-3 {
+        width: 300px;
+        height: 300px;
+        background: #ff2d75;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        animation-delay: 6s;
+    }
+
+    @@keyframes float {
+        0%, 100% {
+            transform: translateY(0px) translateX(0px);
+        }
+
+        33% {
+            transform: translateY(-50px) translateX(30px);
+        }
+
+        66% {
+            transform: translateY(30px) translateX(-30px);
+        }
+    }
+
+    /* Hero Content */
+    .hero-content-2026 {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+    }
+
+    .badge-2026 {
+        display: inline-block;
+        padding: 8px 20px;
+        background: var(--badge-bg);
+        border: 1px solid var(--badge-border);
+        border-radius: 50px;
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        margin-bottom: 2rem;
+        backdrop-filter: blur(10px);
+        color: var(--neon-blue);
+    }
+
+    .glitch-2026 {
+        font-size: 4rem;
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, var(--text-primary) 0%, #00f3ff 50%, #bc13fe 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .hero-desc {
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        max-width: 600px;
+        margin: 0 auto 2rem auto;
+    }
+
+    /* Mouse Parallax Elements */
+    .mouse-parallax {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 5;
+    }
+
+    .parallax-element {
+        position: absolute;
+        transition: transform 0.1s ease-out;
+    }
+
+    /* ========== WHAT WE OFFER CARDS WITH IMAGES ========== */
+    .feature-card-2026 {
+        backdrop-filter: blur(12px);
+        border-radius: 28px;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        border: 1px solid var(--border-glow);
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .feature-card-2026:hover {
+            transform: translateY(-15px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 30px 50px rgba(0, 243, 255, 0.15);
+        }
+
+    .feature-img-container {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 1.5rem auto;
+        border-radius: 30px;
+        overflow: hidden;
+        position: relative;
+    }
+
+        .feature-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+    .feature-card-2026:hover .feature-img-container img {
+        transform: scale(1.1);
+    }
+
+    .feature-icon-overlay {
+        position: absolute;
+        bottom: -10px;
+        right: -10px;
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #00f3ff, #bc13fe);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+        box-shadow: 0 0 15px rgba(0,243,255,0.5);
+    }
+
+    .feature-card-2026 h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, var(--text-primary), #00f3ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    /* ========== COURSE CARDS ========== */
+    .course-card-2026 {
+        backdrop-filter: blur(10px);
+        border-radius: 28px;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.4s ease;
+        border: 1px solid var(--border-glow);
+        transform-style: preserve-3d;
+        height: 100%;
+    }
+
+        .course-card-2026:hover {
+            transform: perspective(1000px) rotateX(5deg) translateY(-10px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 30px 40px rgba(0,243,255,0.2);
+        }
+
+    .course-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, rgba(0,243,255,0.1), rgba(188,19,254,0.1));
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem auto;
+    }
+
+        .course-icon i {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #00f3ff, #bc13fe);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+    .course-price {
+        font-size: 2rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #00f3ff, #ff2d75);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    /* ========== STATS SECTION ========== */
+    .stats-section-2026 {
+        position: relative;
+    }
+
+    .stat-card {
+        text-align: center;
+        padding: 2rem;
+        border-radius: 28px;
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--border-glow);
+    }
+
+    .stat-number {
+        font-size: 3.5rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #00f3ff, #bc13fe);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    /* ========== TESTIMONIAL CARDS ========== */
+    .testimonial-card-2026 {
+        backdrop-filter: blur(10px);
+        border-radius: 28px;
+        padding: 2rem;
+        border: 1px solid var(--border-glow);
+        transition: all 0.3s ease;
+    }
+
+        .testimonial-card-2026:hover {
+            border-color: var(--neon-blue);
+            transform: translateY(-5px);
+        }
+
+    .testimonial-quote {
+        font-size: 3rem;
+        opacity: 0.2;
+        margin-bottom: 1rem;
+        color: var(--neon-blue);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @@media (max-width: 768px) {
+        .glitch-2026 {
+            font-size: 2rem;
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+        }
+
+        .feature-img-container {
+            width: 70px;
+            height: 70px;
+        }
+    }
+</style>
+
+<!-- ========== HERO SECTION 2026 ========== -->
+<section class="hero-2026" id="home">
+    <!-- Animated Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Mouse Parallax Elements -->
+    <div class="mouse-parallax" id="parallaxContainer">
+        <div class="parallax-element" data-speed="0.05" style="top: 15%; left: 10%;">
+            <i class="fas fa-code" style="font-size: 3rem; opacity: 0.1;"></i>
+        </div>
+        <div class="parallax-element" data-speed="0.03" style="bottom: 20%; right: 10%;">
+            <i class="fas fa-robot" style="font-size: 4rem; opacity: 0.1;"></i>
+        </div>
+        <div class="parallax-element" data-speed="0.07" style="top: 40%; right: 15%;">
+            <i class="fas fa-cloud-arrow-up" style="font-size: 2rem; opacity: 0.08;"></i>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="hero-content-2026" data-aos="fade-up" data-aos-duration="1000">
+            <div class="badge-2026">
+                <i class="fas fa-bolt me-2"></i> POWERED BY AI 2026
+            </div>
+            <h1 class="glitch-2026">
+                Where Innovation<br>
+                Becomes Reality
+            </h1>
+            <p class="hero-desc">
+                Join Pakistan's most advanced tech institute. Learn from industry experts,
+                work on real projects, and launch your dream career.
+            </p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="#courses" class="btn-premium">Explore Programs <i class="fas fa-arrow-right ms-2"></i></a>
+                <a href="#contact" class="btn-outline-premium">Start Free Trial</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== WHAT WE OFFER (WITH IMAGES) ========== -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge-2026 d-inline-block mb-3"><i class="fas fa-gem me-2"></i> OUR EXPERTISE</span>
+            <h2 class="display-4 fw-bold">What We <span style="background: linear-gradient(135deg, #00f3ff, #bc13fe); -webkit-background-clip: text; background-clip: text; color: transparent;">Offer</span></h2>
+            <p class="text-secondary">Cutting-edge solutions for the modern world</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="0">
+                <div class="feature-card-2026">
+                    <div class="feature-img-container">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3043/3043105.png" alt="Institute Management">
+                        <div class="feature-icon-overlay">
+                            <i class="fas fa-building"></i>
+                        </div>
+                    </div>
+                    <h3>Institute Management</h3>
+                    <p>Complete ERP solutions with AI-powered analytics for educational institutes</p>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                <div class="feature-card-2026">
+                    <div class="feature-img-container">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1005/1005141.png" alt="Software Development">
+                        <div class="feature-icon-overlay">
+                            <i class="fas fa-code"></i>
+                        </div>
+                    </div>
+                    <h3>Software Development</h3>
+                    <p>.NET 8, Python, React, Angular, Cloud Computing & Microservices</p>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                <div class="feature-card-2026">
+                    <div class="feature-img-container">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1779/1779649.png" alt="AI & Robotics">
+                        <div class="feature-icon-overlay">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                    </div>
+                    <h3>AI & Robotics</h3>
+                    <p>Machine Learning, Deep Learning, Computer Vision & Robotics Automation</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== ABOUT SECTION ========== -->
+<section id="about" class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                <span class="badge-2026 d-inline-block mb-3"><i class="fas fa-info-circle me-2"></i> ABOUT ZEAL</span>
+                <h2 class="display-4 fw-bold mb-4">Redefining <span style="background: linear-gradient(135deg, #00f3ff, #bc13fe); -webkit-background-clip: text; background-clip: text; color: transparent;">Tech Education</span> Since 2016</h2>
+                <p class="lead" style="color: var(--text-secondary);">
+                    Zeal Institute is Pakistan's premier IT training center, focused on practical, industry-ready skills.
+                </p>
+                <p class="mt-3" style="color: var(--text-secondary);">
+                    With state-of-the-art labs, expert faculty, and a curriculum designed for 2026 and beyond,
+                    we ensure our students are ready for the future of technology.
+                </p>
+                <div class="mt-4">
+                    <a href="#contact" class="btn-premium">Join Now <i class="fas fa-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="testimonial-card-2026 text-center">
+                    <i class="fas fa-quote-left fa-3x mb-3" style="color: var(--neon-blue); opacity: 0.5;"></i>
+                    <p class="fst-italic fs-5">"The best decision I made for my career. The faculty is amazing and the projects were real-world oriented."</p>
+                    <h5 class="mt-3">— Muhammad Ali</h5>
+                    <p class="text-secondary">Senior Software Engineer</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== STATS SECTION ========== -->
+<section class="stats-section-2026 py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-3 col-6" data-aos="zoom-in">
+                <div class="stat-card">
+                    <i class="fas fa-users fa-2x mb-3" style="color: #00f3ff;"></i>
+                    <h2 class="stat-number counter" data-target="5000">0</h2>
+                    <p class="text-secondary">Students Trained</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="100">
+                <div class="stat-card">
+                    <i class="fas fa-chalkboard-user fa-2x mb-3" style="color: #bc13fe;"></i>
+                    <h2 class="stat-number counter" data-target="50">0</h2>
+                    <p class="text-secondary">Expert Faculty</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="200">
+                <div class="stat-card">
+                    <i class="fas fa-trophy fa-2x mb-3" style="color: #ff2d75;"></i>
+                    <h2 class="stat-number counter" data-target="98">0</h2>
+                    <p class="text-secondary">Placement Rate %</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="300">
+                <div class="stat-card">
+                    <i class="fas fa-calendar fa-2x mb-3" style="color: #00f3ff;"></i>
+                    <h2 class="stat-number counter" data-target="10">0</h2>
+                    <p class="text-secondary">Years Excellence</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== COURSES SECTION ========== -->
+<section id="courses" class="py-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge-2026 d-inline-block mb-3"><i class="fas fa-book-open me-2"></i> OUR PROGRAMS</span>
+            <h2 class="display-4 fw-bold">Choose Your <span style="background: linear-gradient(135deg, #00f3ff, #bc13fe); -webkit-background-clip: text; background-clip: text; color: transparent;">Path</span></h2>
+            <p class="text-secondary">Industry-relevant courses designed for 2026 and beyond</p>
+        </div>
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-crown fa-4x mb-3" style="color: #00f3ff;"></i>
+                <h3>Premium Courses Coming Soon</h3>
+                <p class="text-secondary">We're preparing our 2026 curriculum</p>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var course in Model)
+                {
+                    <div class="col-md-6 col-lg-4" data-aos="flip-up" data-aos-delay="@(100 * (course.Id % 4))">
+                        <div class="course-card-2026">
+                            <div class="course-icon">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <h3 class="h4 mb-3">@course.CourseName</h3>
+                            <p class="text-secondary small">Duration: @course.Duration</p>
+                            <div class="course-price mb-3">
+                                PKR @course.Fees.ToString("N0")
+                            </div>
+                            <a href="#contact" class="btn-outline-premium btn-sm px-4 py-2" style="font-size: 0.9rem;">Enroll Now <i class="fas fa-arrow-right ms-2"></i></a>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge-2026 d-inline-block mb-3"><i class="fas fa-star me-2"></i> TESTIMONIALS</span>
+            <h2 class="display-4 fw-bold">What Our <span style="background: linear-gradient(135deg, #00f3ff, #bc13fe); -webkit-background-clip: text; background-clip: text; color: transparent;">Students Say</span></h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-right">
+                <div class="testimonial-card-2026">
+                    <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                    <p class="fst-italic">"The best decision I made in 2026. The faculty and curriculum are world-class!"</p>
+                    <h5 class="mt-3 mb-0">— Sarah Ahmed</h5>
+                    <small class="text-secondary">Software Engineer at TechCorp</small>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up">
+                <div class="testimonial-card-2026">
+                    <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                    <p class="fst-italic">"Got placed within 2 months. The AI course is absolutely worth it!"</p>
+                    <h5 class="mt-3 mb-0">— Usman Chaudhry</h5>
+                    <small class="text-secondary">AI Specialist at DataFlow</small>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-left">
+                <div class="testimonial-card-2026">
+                    <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                    <p class="fst-italic">"State-of-the-art labs and amazing mentors. Highly recommended!"</p>
+                    <h5 class="mt-3 mb-0">— Ayesha Khan</h5>
+                    <small class="text-secondary">Full Stack Developer</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== CONTACT FORM SECTION ========== -->
+<!-- ========== CONTACT FORM SECTION ========== -->
+<section id="contact" class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center mb-5" data-aos="fade-up">
+                <span class="badge-2026 d-inline-block mb-3"><i class="fas fa-headset me-2"></i> GET IN TOUCH</span>
+                <h2 class="display-4 fw-bold">Start Your <span style="background: linear-gradient(135deg, #00f3ff, #bc13fe); -webkit-background-clip: text; background-clip: text; color: transparent;">Journey Today</span></h2>
+                <p class="text-secondary">Have questions? We're here 24/7</p>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-8" data-aos="fade-up">
+                @if (TempData["Message"] != null)
+                {
+                    <div class="alert alert-success text-center alert-dismissible fade show" role="alert">
+                        <i class="fas fa-check-circle me-2"></i> @TempData["Message"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger text-center alert-dismissible fade show" role="alert">
+                        <i class="fas fa-exclamation-triangle me-2"></i> @TempData["Error"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                <form method="post" asp-action="Contact" class="premium-form" style="background: var(--card-bg); backdrop-filter: blur(10px); border-radius: 28px; padding: 2rem; border: 1px solid var(--border-glow);">
+                    <div class="row g-4">
+                        <!-- Name Field - without form-floating -->
+                        <div class="col-md-12">
+                            <label class="form-label fw-semibold mb-2" style="color: var(--text-primary);">
+                                <i class="fas fa-user me-2" style="color: #00f3ff;"></i>Full Name
+                            </label>
+                            <input type="text" name="Name" class="form-control" placeholder="Enter your full name" required style="background: transparent; border: 1px solid var(--border-glow); color: var(--text-primary); padding: 12px 15px; border-radius: 16px;">
+                        </div>
+
+                        <!-- Email Field -->
+                        <div class="col-md-12">
+                            <label class="form-label fw-semibold mb-2" style="color: var(--text-primary);">
+                                <i class="fas fa-envelope me-2" style="color: #00f3ff;"></i>Email Address
+                            </label>
+                            <input type="email" name="Email" class="form-control" placeholder="your@email.com" required style="background: transparent; border: 1px solid var(--border-glow); color: var(--text-primary); padding: 12px 15px; border-radius: 16px;">
+                        </div>
+
+                        <!-- Message Field -->
+                        <div class="col-12">
+                            <label class="form-label fw-semibold mb-2" style="color: var(--text-primary);">
+                                <i class="fas fa-comment me-2" style="color: #00f3ff;"></i>Your Message
+                            </label>
+                            <textarea name="Message" class="form-control" rows="5" placeholder="Tell us about your goals..." required style="background: transparent; border: 1px solid var(--border-glow); color: var(--text-primary); padding: 12px 15px; border-radius: 16px; resize: vertical;"></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="col-12 text-center mt-4">
+                            <button type="submit" class="btn-premium px-5 py-3" style="width: auto; font-size: 1.1rem;">
+                                <i class="fas fa-paper-plane me-2"></i> Send Message
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/923111271489" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<style>
+    /* Button and WhatsApp Styles */
+    .btn-premium {
+        background: linear-gradient(135deg, #00f3ff, #bc13fe);
+        border: none;
+        padding: 14px 38px;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        color: white;
+        display: inline-block;
+        text-decoration: none;
+    }
+
+        .btn-premium:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 243, 255, 0.4);
+            color: white;
+        }
+
+    .btn-outline-premium {
+        border: 2px solid #00f3ff;
+        background: transparent;
+        padding: 12px 36px;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        color: var(--text-primary);
+        display: inline-block;
+        text-decoration: none;
+    }
+
+        .btn-outline-premium:hover {
+            background: #00f3ff;
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+    .whatsapp-float {
+        position: fixed;
+        bottom: 80px;
+        right: 20px;
+        background: #25D366;
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 28px;
+        z-index: 1000;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        transition: all 0.3s ease;
+    }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+
+    .text-secondary {
+        color: var(--text-secondary) !important;
+    }
+
+    @@media (max-width: 768px) {
+        .btn-premium, .btn-outline-premium {
+            padding: 10px 24px;
+            font-size: 14px;
+        }
+
+        .whatsapp-float {
+            width: 45px;
+            height: 45px;
+            font-size: 24px;
+            bottom: 70px;
+        }
+    }
+</style>
+
+<script>
+    // Mouse Parallax Effect
+    document.addEventListener('mousemove', function(e) {
+        const elements = document.querySelectorAll('.parallax-element');
+        const mouseX = e.clientX / window.innerWidth;
+        const mouseY = e.clientY / window.innerHeight;
+
+        elements.forEach(el => {
+            const speed = parseFloat(el.getAttribute('data-speed')) || 0.05;
+            const x = (mouseX - 0.5) * 100 * speed;
+            const y = (mouseY - 0.5) * 100 * speed;
+            el.style.transform = `translate(${x}px, ${y}px)`;
+        });
+    });
+
+    // Counter Animation with Intersection Observer
+    const counters = document.querySelectorAll('.counter');
+
+    const animateCounters = (entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const counter = entry.target;
+                const target = parseInt(counter.getAttribute('data-target'));
+                let current = 0;
+                const increment = target / 80;
+                const updateCount = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current);
+                        requestAnimationFrame(updateCount);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+                observer.unobserve(counter);
+            }
+        });
+    };
+
+    const observer = new IntersectionObserver(animateCounters, { threshold: 0.5 });
+    counters.forEach(counter => observer.observe(counter));
+
+    // Ensure About link works with smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                e.preventDefault();
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+</script>

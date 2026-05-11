@@ -1,0 +1,96 @@
+@model ZealEducationManager.Models.Fine
+
+@{
+    ViewData["Title"] = "Edit Fine";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3">Edit Fine</h1>
+    <a asp-action="Index" class="btn btn-secondary"><i class="fas fa-arrow-left me-1"></i> Back to List</a>
+</div>
+
+<div class="stat-card">
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label asp-for="CandidateId" class="form-label">Candidate</label>
+                    <select asp-for="CandidateId" class="form-select" asp-items="ViewBag.CandidateId"></select>
+                    <span asp-validation-for="CandidateId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="FineAmount" class="form-label">Fine Amount (PKR)</label>
+                    <input asp-for="FineAmount" class="form-control" />
+                    <span asp-validation-for="FineAmount" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="FineDate" class="form-label">Fine Date</label>
+                    <input asp-for="FineDate" class="form-control" type="date" />
+                    <span asp-validation-for="FineDate" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="FineReason" class="form-label">Fine Reason</label>
+                    <textarea asp-for="FineReason" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="FineReason" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="WaiverPercent" class="form-label">Waiver (%)</label>
+                    <input asp-for="WaiverPercent" class="form-control" />
+                    <span asp-validation-for="WaiverPercent" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Remarks" class="form-label">Remarks</label>
+                    <textarea asp-for="Remarks" class="form-control" rows="2"></textarea>
+                    <span asp-validation-for="Remarks" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input asp-for="IsPaid" class="form-check-input" id="IsPaid" />
+                    <label asp-for="IsPaid" class="form-check-label">Is Paid?</label>
+                </div>
+
+                <div class="mb-3" id="paidDateDiv" style="@(Model.IsPaid ? "display: block;" : "display: none;")">
+                    <label asp-for="PaidDate" class="form-label">Paid Date</label>
+                    <input asp-for="PaidDate" class="form-control" type="date" />
+                    <span asp-validation-for="PaidDate" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i> Save</button>
+                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('IsPaid').addEventListener('change', function() {
+        var paidDateDiv = document.getElementById('paidDateDiv');
+        paidDateDiv.style.display = this.checked ? 'block' : 'none';
+    });
+</script>
+
+<style>
+    .stat-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+</style>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

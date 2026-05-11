@@ -1,0 +1,65 @@
+﻿@model IEnumerable<ZealEducationManager.Models.Installment>
+
+@{
+    ViewData["Title"] = "Installment Summary";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3">Installment Summary Report</h1>
+    <a asp-action="Index" class="btn btn-secondary"><i class="fas fa-arrow-left me-1"></i> Back to Reports</a>
+</div>
+
+<div class="stat-card">
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Candidate Name</th>
+                    <th>Course</th>
+                    <th class="text-end">Total Amount</th>
+                    <th class="text-end">No. of Installments</th>
+                    <th class="text-end">Per Installment</th>
+                    <th class="text-end">Paid</th>
+                    <th class="text-end">Remaining</th>
+                    <th>Status</th>
+                    <th>Next Due Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@(item.Candidate?.Name ?? "-")</td>
+                        <td>@(item.Candidate?.Course?.CourseName ?? "-")</td>
+                        <td class="text-end">PKR @item.TotalAmount.ToString("N0")</td>
+                        <td class="text-end">@item.NumberOfInstallments</td>
+                        <td class="text-end">PKR @item.InstallmentAmount.ToString("N0")</td>
+                        <td class="text-end text-success">@item.PaidInstallments</td>
+                        <td class="text-end text-danger">@item.RemainingInstallments</td>
+                        <td>
+                            @if (item.IsCompleted)
+                            {
+                                <span class="badge bg-success">Completed</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">In Progress</span>
+                            }
+                         </td>
+                        <td>@(item.NextDueDate?.ToString("dd-MMM-yyyy") ?? "-")</td>
+                     </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .stat-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+</style>

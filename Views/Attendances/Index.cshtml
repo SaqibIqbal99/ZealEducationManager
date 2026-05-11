@@ -1,0 +1,208 @@
+@model IEnumerable<ZealEducationManager.Models.Attendance>
+
+@{
+    ViewData["Title"] = "Attendance Records";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3">Attendance Records</h1>
+    @if(User.IsInRole("Admin"))
+    {
+    <a asp-action="Create" class="btn btn-primary"><i class="fas fa-plus me-1"></i> Add Attendance</a>
+    }
+</div>
+
+<div class="row g-4">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 col-lg-3">
+            <div class="attendance-card">
+                <div class="card-header-icon">
+                    <i class="fas fa-calendar-check fa-2x"></i>
+                </div>
+                <h5 class="mt-2">@(item.Candidate?.Name ?? "Unknown")</h5>
+                <p class="text-muted small">@item.Date.ToString("dddd, dd MMM yyyy")</p>
+
+                <div class="attendance-status @(item.Status?.ToLower().Replace(" ", ""))">
+                    <i class="fas
+                    @(item.Status == "Present" ? "fa-check-circle" :
+                         item.Status == "Absent" ? "fa-times-circle" :
+                         item.Status == "Late" ? "fa-clock" : "fa-sun") me-1"></i>
+                    @item.Status
+                </div>
+
+                <div class="hours-badge">
+                    <i class="fas fa-hourglass-half me-1"></i> @item.HoursWorked Hours
+                </div>
+
+                <div class="card-actions">
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                    }
+                    <button type="button" class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#detailsModal" data-id="@item.Id">
+                        <i class="fas fa-info-circle"></i> Details
+                    </button>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">
+                            <i class="fas fa-trash"></i> Delete
+                        </a>
+                    }
+                </div>
+
+                <div class="card-footer-note">
+                    <small class="text-muted">@(string.IsNullOrEmpty(item.Remarks) ? "No remarks" : item.Remarks)</small>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Modal for Details -->
+<div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="detailsModalLabel">Attendance Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <div class="text-center py-4">
+                    <i class="fas fa-spinner fa-spin fa-2x"></i>
+                    <p class="mt-2">Loading...</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .attendance-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 1.25rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .attendance-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+
+    .card-header-icon i {
+        color: var(--accent);
+    }
+
+    .attendance-status {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin: 10px 0;
+    }
+
+        .attendance-status.present {
+            background: #10b98120;
+            color: #10b981;
+            border: 1px solid #10b981;
+        }
+
+        .attendance-status.absent {
+            background: #ef444420;
+            color: #ef4444;
+            border: 1px solid #ef4444;
+        }
+
+        .attendance-status.late {
+            background: #f59e0b20;
+            color: #f59e0b;
+            border: 1px solid #f59e0b;
+        }
+
+        .attendance-status.halfday {
+            background: #3b82f620;
+            color: #3b82f6;
+            border: 1px solid #3b82f6;
+        }
+
+    .hours-badge {
+        background: var(--accent);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin: 8px auto;
+        display: inline-block;
+    }
+
+    .card-actions {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        margin-top: 15px;
+        flex-wrap: wrap;
+    }
+
+        .card-actions .btn {
+            font-size: 0.75rem;
+            padding: 5px 10px;
+        }
+
+    .card-footer-note {
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid var(--card-border);
+        font-size: 0.75rem;
+    }
+
+    @@media (max-width: 768px) {
+        .attendance-card {
+            padding: 1rem;
+        }
+
+        .card-actions {
+            flex-direction: column;
+        }
+
+            .card-actions .btn {
+                width: 100%;
+            }
+    }
+</style>
+
+<script>
+    // Modal Details Loader
+    const detailsModal = document.getElementById('detailsModal');
+    if (detailsModal) {
+        detailsModal.addEventListener('show.bs.modal', function(event) {
+            const button = event.relatedTarget;
+            const id = button.getAttribute('data-id');
+            const modalBody = document.getElementById('modalBody');
+
+            modalBody.innerHTML = '<div class="text-center py-4"><i class="fas fa-spinner fa-spin fa-2x"></i><p class="mt-2">Loading...</p></div>';
+
+            fetch(`/Attendances/GetDetailsPartial/${id}`)
+                .then(response => response.text())
+                .then(html => {
+                    modalBody.innerHTML = html;
+                })
+                .catch(error => {
+                    modalBody.innerHTML = '<div class="alert alert-danger text-center">Error loading details</div>';
+                });
+        });
+    }
+</script>

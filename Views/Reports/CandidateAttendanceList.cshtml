@@ -1,0 +1,50 @@
+﻿@model IEnumerable<ZealEducationManager.Models.Candidate>
+
+@{
+    ViewData["Title"] = "Candidate Attendance List";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3">Candidate Wise Attendance</h1>
+    <a asp-action="Index" class="btn btn-secondary"><i class="fas fa-arrow-left me-1"></i> Back to Reports</a>
+</div>
+
+<div class="stat-card">
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Candidate Name</th>
+                    <th>Course</th>
+                    <th>Batch</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Name</td>
+                        <td>@(item.Course?.CourseName ?? "-")</td>
+                        <td>@(item.Batch?.BatchName ?? "-")</td>
+                        <td>
+                            <a href="/Reports/CandidateAttendanceDetails/@item.Id" class="btn btn-sm btn-primary">
+                                <i class="fas fa-eye me-1"></i> View Attendance
+                            </a>
+                         </td>
+                     </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .stat-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+</style>

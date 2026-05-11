@@ -1,0 +1,29 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace ZealEducationManager.Models
+{
+    public class Faculty
+    {
+        [Key]
+        public int Id { get; set; }
+
+        [Required(ErrorMessage = "Name is required")]
+        [StringLength(100, MinimumLength = 3, ErrorMessage = "Name must be between 3 and 100 characters")]
+        public string Name { get; set; }
+
+        [Required(ErrorMessage = "Email is required")]
+        [EmailAddress(ErrorMessage = "Invalid Email Address")]
+        public string Email { get; set; }
+
+        [Required(ErrorMessage = "Phone is required")]
+        [RegularExpression(@"^03[0-9]{9}$", ErrorMessage = "Phone must be a valid Pakistani number (03xxxxxxxxx)")]
+        public string Phone { get; set; }
+
+        [Required(ErrorMessage = "Specialization is required")]
+        [StringLength(100, ErrorMessage = "Specialization cannot exceed 100 characters")]
+        public string Specialization { get; set; }
+
+        [StringLength(500, ErrorMessage = "Address cannot exceed 500 characters")]
+        public string Address { get; set; }
+    }
+}

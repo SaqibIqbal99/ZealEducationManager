@@ -1,0 +1,514 @@
+﻿@model IEnumerable<ZealEducationManager.Models.ContactForm>
+
+@{
+    ViewData["Title"] = "Contact Messages";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3">Contact Messages</h1>
+    <div>
+        <a asp-action="ExportToExcel" class="btn btn-success me-2">
+            <i class="fas fa-file-excel me-1"></i> Export to Excel
+        </a>
+        <button onclick="window.location.reload()" class="btn btn-secondary">
+            <i class="fas fa-sync-alt me-1"></i> Refresh
+        </button>
+    </div>
+</div>
+
+<!-- ========== SEARCH & FILTER BAR ========== -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" asp-action="Index" class="row g-3">
+            <div class="col-md-4">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                    <input type="text" name="searchTerm" class="form-control" placeholder="Search by name or email..." value="@ViewBag.SearchTerm">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <select name="statusFilter" class="form-select">
+                    <option value="">All Status</option>
+                    <option value="new" selected="@(ViewBag.StatusFilter == "new")">🆕 New</option>
+                    <option value="pending" selected="@(ViewBag.StatusFilter == "pending")">⏳ Pending Reply</option>
+                    <option value="replied" selected="@(ViewBag.StatusFilter == "replied")">✅ Replied</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <input type="date" name="dateFrom" class="form-control" placeholder="From Date" value="@ViewBag.DateFrom">
+            </div>
+            <div class="col-md-2">
+                <input type="date" name="dateTo" class="form-control" placeholder="To Date" value="@ViewBag.DateTo">
+            </div>
+            <div class="col-md-1">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-filter"></i> Filter
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ========== BULK DELETE BAR ========== -->
+<div id="bulkDeleteBar" class="alert alert-warning d-none">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <i class="fas fa-check-circle me-2"></i>
+            <span id="selectedCount">0</span> messages selected
+        </div>
+        <div>
+            <button onclick="bulkDelete()" class="btn btn-danger btn-sm me-2">
+                <i class="fas fa-trash me-1"></i> Delete Selected
+            </button>
+            <button onclick="clearSelection()" class="btn btn-secondary btn-sm">
+                <i class="fas fa-times me-1"></i> Cancel
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ========== CHAT FORMAT MESSAGES ========== -->
+<div class="chat-container">
+    <div class="chat-messages">
+        @foreach (var message in Model)
+        {
+            <div class="chat-message-item @(message.IsRead ? "" : "unread-message")">
+                <div class="message-avatar">
+                    @if (!string.IsNullOrEmpty(message.Name))
+                    {
+                        <div class="avatar-circle">
+                            @(message.Name.Substring(0, 1).ToUpper())
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="avatar-circle">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    }
+                </div>
+                <div class="message-content-wrapper">
+                    <div class="message-header">
+                        <div class="message-sender-info">
+                            <strong class="message-sender">@message.Name</strong>
+                            <span class="message-email">
+                                <i class="fas fa-envelope me-1"></i> @message.Email
+                            </span>
+                        </div>
+                        <div class="message-meta">
+                            <span class="message-time">
+                                <i class="far fa-clock me-1"></i> @message.SubmittedDate.ToString("hh:mm tt")
+                            </span>
+                            <span class="message-date">
+                                <i class="far fa-calendar-alt me-1"></i> @message.SubmittedDate.ToString("dd MMM yyyy")
+                            </span>
+                        </div>
+                    </div>
+                    <div class="message-body">
+                        <p class="message-text">@(string.IsNullOrEmpty(message.Message) ? "No message content" : message.Message)</p>
+                    </div>
+                    <div class="message-footer">
+                        <div class="message-status">
+                            @if (!message.IsRead)
+                            {
+                                <span class="badge bg-warning text-dark">
+                                    <i class="fas fa-star me-1"></i> New
+                                </span>
+                            }
+                            else if (!message.IsReplied)
+                            {
+                                <span class="badge bg-info">
+                                    <i class="fas fa-clock me-1"></i> Pending Reply
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">
+                                    <i class="fas fa-check-circle me-1"></i> Replied
+                                </span>
+                            }
+                        </div>
+                        <div class="message-actions">
+                            <input type="checkbox" class="message-checkbox" value="@message.Id" id="msg_@message.Id">
+                            <label for="msg_@message.Id" class="checkbox-label">
+                                <i class="far fa-square"></i>
+                                <i class="fas fa-check-square d-none"></i>
+                            </label>
+                            <a asp-action="Details" asp-route-id="@message.Id" class="btn-action">
+                                <i class="fas fa-reply-all"></i> Reply
+                            </a>
+                            <button onclick="deleteSingle(@message.Id)" class="btn-action delete-btn">
+                                <i class="fas fa-trash-alt"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+                <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
+                <h4 class="text-muted">No Messages Yet</h4>
+                <p class="text-muted">Students will appear here when they submit the contact form.</p>
+            </div>
+        }
+    </div>
+</div>
+
+<form id="bulkDeleteForm" asp-action="BulkDelete" method="post" style="display:none;">
+    <input type="hidden" name="ids" id="bulkDeleteIds" />
+    @Html.AntiForgeryToken()
+</form>
+
+<style>
+    /* ========== CHAT STYLES ========== */
+    .chat-container {
+        max-height: calc(100vh - 250px);
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 10px 0;
+    }
+
+    .chat-messages {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .chat-message-item {
+        display: flex;
+        gap: 15px;
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 20px;
+        transition: all 0.3s ease;
+        border: 1px solid var(--card-border);
+        position: relative;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+        .chat-message-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-color: #00f3ff;
+        }
+
+        .chat-message-item.unread-message {
+            border-left: 4px solid #00f3ff;
+            background: rgba(0, 243, 255, 0.02);
+        }
+
+    /* Avatar */
+    .message-avatar {
+        flex-shrink: 0;
+    }
+
+    .avatar-circle {
+        width: 55px;
+        height: 55px;
+        background: linear-gradient(135deg, #00f3ff, #bc13fe);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 22px;
+        color: white;
+        text-transform: uppercase;
+    }
+
+    /* Message Content */
+    .message-content-wrapper {
+        flex: 1;
+        min-width: 0;
+        overflow-x: hidden;
+    }
+
+    .message-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 12px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--card-border);
+    }
+
+    .message-sender-info {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .message-sender {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .message-email {
+        font-size: 13px;
+        color: #00f3ff;
+        background: rgba(0, 243, 255, 0.1);
+        padding: 4px 12px;
+        border-radius: 50px;
+        word-break: break-all;
+        max-width: 100%;
+    }
+
+    .message-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        font-size: 12px;
+        color: var(--text-secondary);
+    }
+
+    .message-body {
+        margin-bottom: 15px;
+        width: 100%;
+    }
+
+    .message-text {
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--text-primary);
+        margin-bottom: 0;
+        background: rgba(0, 0, 0, 0.02);
+        padding: 12px 15px;
+        border-radius: 12px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        white-space: normal;
+        width: 100%;
+    }
+
+    body.dark-mode .message-text {
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Footer */
+    .message-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding-top: 10px;
+        border-top: 1px solid var(--card-border);
+    }
+
+    .message-actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .btn-action {
+        background: transparent;
+        border: none;
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--text-primary);
+    }
+
+        .btn-action:hover {
+            background: rgba(0, 243, 255, 0.1);
+            color: #00f3ff;
+        }
+
+    .delete-btn:hover {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+    }
+
+    /* Custom Checkbox */
+    .checkbox-label {
+        cursor: pointer;
+        font-size: 18px;
+        color: var(--text-secondary);
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+    }
+
+        .checkbox-label:hover {
+            color: #00f3ff;
+        }
+
+    .message-checkbox {
+        display: none;
+    }
+
+        .message-checkbox:checked + .checkbox-label .fa-square {
+            display: none;
+        }
+
+        .message-checkbox:checked + .checkbox-label .fa-check-square {
+            display: inline-block;
+            color: #00f3ff;
+        }
+
+    .checkbox-label .fa-check-square {
+        display: none;
+    }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    /* Table */
+    .table th, .table td {
+        padding: 15px;
+        vertical-align: middle;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(0, 243, 255, 0.05);
+    }
+
+    .rounded-4 {
+        border-radius: 20px;
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .chat-message-item {
+            flex-direction: column;
+            gap: 12px;
+            padding: 15px;
+        }
+
+        .message-header {
+            flex-direction: column;
+        }
+
+        .message-sender-info {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .message-meta {
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .message-footer {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .avatar-circle {
+            width: 45px;
+            height: 45px;
+            font-size: 18px;
+        }
+
+        .message-sender {
+            font-size: 16px;
+        }
+
+        .message-email {
+            font-size: 11px;
+            word-break: break-all;
+            max-width: 100%;
+        }
+
+        .message-text {
+            font-size: 14px;
+            padding: 10px 12px;
+        }
+
+        .message-actions {
+            flex-wrap: wrap;
+        }
+    }
+</style>
+
+<script>
+    // Select All functionality
+    const selectAllCheckbox = document.getElementById('selectAll');
+    const checkboxes = document.querySelectorAll('.message-checkbox');
+    const bulkDeleteBar = document.getElementById('bulkDeleteBar');
+    const selectedCountSpan = document.getElementById('selectedCount');
+    let selectedIds = [];
+
+    function updateBulkDeleteBar() {
+        selectedIds = Array.from(checkboxes).filter(cb => cb.checked).map(cb => parseInt(cb.value));
+        const count = selectedIds.length;
+
+        if (count > 0) {
+            bulkDeleteBar.classList.remove('d-none');
+            selectedCountSpan.textContent = count;
+        } else {
+            bulkDeleteBar.classList.add('d-none');
+        }
+    }
+
+    if (checkboxes.length > 0) {
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', updateBulkDeleteBar);
+        });
+    }
+
+    if (selectAllCheckbox) {
+        selectAllCheckbox.addEventListener('change', function() {
+            checkboxes.forEach(cb => {
+                cb.checked = selectAllCheckbox.checked;
+            });
+            updateBulkDeleteBar();
+        });
+    }
+
+    function bulkDelete() {
+        if (selectedIds.length === 0) return;
+
+        if (confirm(`Are you sure you want to delete ${selectedIds.length} messages?`)) {
+            document.getElementById('bulkDeleteIds').value = selectedIds.join(',');
+            document.getElementById('bulkDeleteForm').submit();
+        }
+    }
+
+    function clearSelection() {
+        checkboxes.forEach(cb => {
+            cb.checked = false;
+        });
+        if (selectAllCheckbox) selectAllCheckbox.checked = false;
+        updateBulkDeleteBar();
+    }
+
+    function deleteSingle(id) {
+        if (confirm('Delete this message?')) {
+            const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = `/ContactMessages/Delete/${id}`;
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = '__RequestVerificationToken';
+            input.value = token;
+            form.appendChild(input);
+            document.body.appendChild(form);
+            form.submit();
+        }
+    }
+</script>

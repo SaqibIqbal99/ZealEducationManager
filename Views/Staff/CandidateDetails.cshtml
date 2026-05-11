@@ -1,0 +1,51 @@
+﻿@model ZealEducationManager.Models.Candidate
+
+@{
+    ViewData["Title"] = "Candidate Details";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3">Candidate Details</h1>
+    <div>
+        <a asp-action="Candidates" class="btn btn-secondary"><i class="fas fa-arrow-left me-1"></i> Back to List</a>
+    </div>
+</div>
+
+<div class="stat-card">
+    <div class="row">
+        <div class="col-md-6">
+            <table class="table table-borderless">
+                <tr>
+                    <th style="width:150px">Name</th>
+                    <td>@Model.Name</td>
+                 </tr>
+                <tr>
+                    <th>Email</th>
+                    <td>@Model.Email</td>
+                 </tr>
+                <tr>
+                    <th>Phone</th>
+                    <td>@Model.Phone</td>
+                 </tr>
+                <tr>
+                    <th>Course</th>
+                    <td>@(Model.Course?.CourseName ?? "-")</td>
+                 </tr>
+                <tr>
+                    <th>Batch</th>
+                    <td>@(Model.Batch?.BatchName ?? "-")</td>
+                 </tr>
+             </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .stat-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+</style>

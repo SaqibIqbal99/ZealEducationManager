@@ -1,0 +1,425 @@
+@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Log in";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Login - Zeal Institute 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Inter', sans-serif;
+                min-height: 100vh;
+                background: radial-gradient(circle at 20% 30%, #0a0a2a 0%, #000000 100%);
+                overflow-x: hidden; /* ← Horizontal scroll remove */
+                overflow-y: auto; /* ← Vertical scroll normal */
+            }
+
+            /* Animated Orbs - Fixed position se overflow nahi hoga */
+            .orb {
+                position: fixed;
+                border-radius: 50%;
+                filter: blur(80px);
+                opacity: 0.4;
+                animation: float 12s infinite ease-in-out;
+                pointer-events: none; /* ← Click-through */
+            }
+
+            .orb-1 {
+                width: 400px;
+                height: 400px;
+                background: #00f3ff;
+                top: 10%;
+                left: -100px;
+                animation-delay: 0s;
+            }
+
+            .orb-2 {
+                width: 500px;
+                height: 500px;
+                background: #bc13fe;
+                bottom: -150px;
+                right: -100px;
+                animation-delay: 3s;
+            }
+
+            .orb-3 {
+                width: 300px;
+                height: 300px;
+                background: #ff2d75;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                animation-delay: 6s;
+            }
+
+            @@keyframes float {
+                0%, 100% {
+                    transform: translateY(0px) translateX(0px);
+                }
+
+                33% {
+                    transform: translateY(-50px) translateX(30px);
+                }
+
+                66% {
+                    transform: translateY(30px) translateX(-30px);
+                }
+            }
+
+            /* Main Container - Responsive */
+            .login-container {
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: relative;
+                z-index: 10;
+                padding: 20px;
+            }
+
+            /* Glass Card - Fully Responsive */
+            .glass-card-2026 {
+                background: rgba(10, 10, 20, 0.8);
+                backdrop-filter: blur(12px);
+                border-radius: 32px;
+                padding: 40px 32px;
+                width: 100%;
+                max-width: 480px;
+                border: 1px solid rgba(0, 243, 255, 0.2);
+                transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            }
+
+                .glass-card-2026:hover {
+                    transform: translateY(-5px);
+                    border-color: rgba(0, 243, 255, 0.5);
+                    box-shadow: 0 30px 50px rgba(0, 243, 255, 0.15);
+                }
+
+            /* Logo */
+            .logo-wrapper {
+                text-align: center;
+                margin-bottom: 28px;
+            }
+
+            .logo-icon {
+                width: 70px;
+                height: 70px;
+                background: linear-gradient(135deg, #00f3ff20, #bc13fe20);
+                border-radius: 24px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 16px;
+                border: 1px solid rgba(0, 243, 255, 0.3);
+            }
+
+                .logo-icon i {
+                    font-size: 2.5rem;
+                    background: linear-gradient(135deg, #00f3ff, #bc13fe);
+                    -webkit-background-clip: text;
+                    background-clip: text;
+                    color: transparent;
+                }
+
+            h2 {
+                color: white;
+                font-weight: 700;
+                font-size: 28px;
+                text-align: center;
+                margin-bottom: 8px;
+            }
+
+            .subtitle {
+                color: rgba(255,255,255,0.6);
+                text-align: center;
+                font-size: 14px;
+            }
+
+            /* Form Fields - Responsive */
+            .input-group-2026 {
+                position: relative;
+                margin-bottom: 20px;
+            }
+
+                .input-group-2026 i {
+                    position: absolute;
+                    left: 16px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    color: #00f3ff;
+                    font-size: 16px;
+                    z-index: 10;
+                }
+
+                .input-group-2026 input {
+                    width: 100%;
+                    padding: 14px 20px 14px 45px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border: 1px solid rgba(0, 243, 255, 0.2);
+                    border-radius: 60px;
+                    font-size: 15px;
+                    color: white;
+                    transition: all 0.3s ease;
+                }
+
+                    .input-group-2026 input:focus {
+                        outline: none;
+                        border-color: #00f3ff;
+                        box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+                        background: rgba(255, 255, 255, 0.1);
+                    }
+
+                    .input-group-2026 input::placeholder {
+                        color: rgba(255, 255, 255, 0.4);
+                    }
+
+            /* Checkbox */
+            .checkbox-2026 {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 24px;
+            }
+
+                .checkbox-2026 input {
+                    width: 18px;
+                    height: 18px;
+                    accent-color: #00f3ff;
+                }
+
+                .checkbox-2026 label {
+                    color: rgba(255,255,255,0.7);
+                    font-size: 14px;
+                }
+
+            /* Button */
+            .btn-login-2026 {
+                width: 100%;
+                padding: 14px;
+                background: linear-gradient(135deg, #00f3ff, #bc13fe);
+                border: none;
+                border-radius: 60px;
+                color: white;
+                font-weight: 600;
+                font-size: 16px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+                .btn-login-2026:hover {
+                    transform: scale(1.02);
+                    box-shadow: 0 10px 25px rgba(0, 243, 255, 0.3);
+                }
+
+            /* Links */
+            .links-2026 {
+                margin-top: 20px;
+                text-align: center;
+            }
+
+                .links-2026 a {
+                    color: #00f3ff;
+                    text-decoration: none;
+                    font-size: 13px;
+                    transition: all 0.3s ease;
+                }
+
+                    .links-2026 a:hover {
+                        text-decoration: underline;
+                    }
+
+            .signup-link-2026 {
+                margin-top: 20px;
+                text-align: center;
+                padding-top: 16px;
+                border-top: 1px solid rgba(255,255,255,0.1);
+                color: rgba(255,255,255,0.6);
+                font-size: 14px;
+            }
+
+                .signup-link-2026 a {
+                    color: #00f3ff;
+                    text-decoration: none;
+                    font-weight: 600;
+                }
+
+            /* Alert */
+            .alert-2026 {
+                background: rgba(255, 45, 117, 0.15);
+                border: 1px solid rgba(255, 45, 117, 0.3);
+                border-radius: 60px;
+                color: #ff2d75;
+                padding: 12px 20px;
+                margin-bottom: 20px;
+                text-align: center;
+                font-size: 13px;
+            }
+
+            .text-danger {
+                color: #ff2d75 !important;
+                font-size: 12px;
+                display: block;
+                margin-top: -8px;
+                margin-bottom: 12px;
+            }
+
+            /* ========== RESPONSIVE MEDIA QUERIES ========== */
+
+            @@media (max-width: 768px) {
+                .glass-card-2026 {
+                    padding: 32px 24px;
+                    max-width: 420px;
+                }
+
+                h2 {
+                    font-size: 24px;
+                }
+
+                .logo-icon {
+                    width: 60px;
+                    height: 60px;
+                }
+
+                    .logo-icon i {
+                        font-size: 2rem;
+                    }
+
+                .input-group-2026 input {
+                    padding: 12px 18px 12px 42px;
+                    font-size: 14px;
+                }
+
+                .btn-login-2026 {
+                    padding: 12px;
+                    font-size: 15px;
+                }
+            }
+
+            @@media (max-width: 576px) {
+                .login-container {
+                    padding: 16px;
+                    align-items: flex-start;
+                    padding-top: 60px;
+                }
+
+                .glass-card-2026 {
+                    padding: 24px 20px;
+                    border-radius: 28px;
+                }
+
+                h2 {
+                    font-size: 22px;
+                }
+
+                .subtitle {
+                    font-size: 12px;
+                }
+
+                .logo-icon {
+                    width: 50px;
+                    height: 50px;
+                }
+
+                    .logo-icon i {
+                        font-size: 1.6rem;
+                    }
+
+                .input-group-2026 input {
+                    padding: 10px 16px 10px 38px;
+                    font-size: 13px;
+                }
+
+                .btn-login-2026 {
+                    padding: 10px;
+                    font-size: 14px;
+                }
+            }
+
+            @@media (max-width: 375px) {
+                .glass-card-2026 {
+                    padding: 20px 16px;
+                }
+
+                h2 {
+                    font-size: 20px;
+                }
+
+                .logo-icon {
+                    width: 45px;
+                    height: 45px;
+                }
+
+                    .logo-icon i {
+                        font-size: 1.4rem;
+                    }
+            }
+    </style>
+</head>
+<body>
+    <!-- Animated Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="login-container">
+        <div class="glass-card-2026">
+            <div class="logo-wrapper">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h2>Welcome Back</h2>
+                <p class="subtitle">Log in to continue your journey</p>
+            </div>
+
+            <form id="account" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert-2026" role="alert"></div>
+
+                <div class="input-group-2026">
+                    <i class="fas fa-envelope"></i>
+                    <input asp-for="Input.Email" placeholder="Email Address" autocomplete="username" />
+                </div>
+                <span asp-validation-for="Input.Email"></span>
+
+                <div class="input-group-2026">
+                    <i class="fas fa-lock"></i>
+                    <input asp-for="Input.Password" type="password" placeholder="Password" autocomplete="current-password" />
+                </div>
+                <span asp-validation-for="Input.Password"></span>
+
+                <div class="checkbox-2026">
+                    <input class="form-check-input" asp-for="Input.RememberMe" />
+                    <label asp-for="Input.RememberMe">Remember me</label>
+                </div>
+
+                <button type="submit" class="btn-login-2026">
+                    <i class="fas fa-arrow-right-to-bracket me-2"></i> Log in
+                </button>
+
+                <div class="links-2026">
+                    <a asp-page="./ForgotPassword">Forgot password?</a>
+                </div>
+
+                <div class="signup-link-2026">
+                    Don't have an account? <a asp-page="./Register">Sign up</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
